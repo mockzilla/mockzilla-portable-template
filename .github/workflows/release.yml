@@ -14,23 +14,20 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: mockzilla/actions
+          ref: a48dbe95633185d69b05e2732a7c9b7ed18ce65a # v1
           path: .mockzilla-actions
 
-      - name: Install mockzilla
+      - name: Install mockzilla and pack
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           source .mockzilla-actions/shared/functions.sh
           install_mockzilla
-          echo "/tmp" >> "$GITHUB_PATH"
-
-      - name: Pack
-        run: |
           mockzilla pack . \
             --name "${{ github.event.repository.name }}" \
             --output "${{ env.ARCHIVE_NAME }}"
